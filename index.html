@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProofHire — Anonymous Skill Marketplace | No Bias. Just Proof.</title>
+  <meta name="description" content="Hire based on skill evidence, not identity. ProofHire is the anonymous skill marketplace that eliminates bias from hiring." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <!-- face-api.js for face detection & descriptor generation -->
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--yellow"></div>
+  <div class="bg-glow bg-glow--purple"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar__logo">
+      <div class="navbar__logo-icon">⚡</div>
+      ProofHire
+    </div>
+    <div class="navbar__links" id="nav-links">
+      <a class="navbar__link active" data-target="landing">Home</a>
+      <a class="navbar__link hidden" href="#" data-target="dashboard" id="link-dashboard">Proof Vault</a>
+      <a class="navbar__link hidden" href="#" data-target="messages" id="link-messages">💬 Messages</a>
+      <a class="navbar__link hidden" href="#" data-target="search" id="link-search">Find Talent</a>
+      <a class="navbar__link" data-target="leaderboard">🏆 Leaderboard</a>
+      <a class="navbar__link" data-target="login" id="link-login">Login</a>
+      <a class="navbar__link hidden" data-target="admin" id="link-admin">Admin Panel</a>
+      <a class="navbar__link hidden" id="link-logout">Logout</a>
+      <a class="navbar__link" data-target="signup" id="link-signup">
+        <span class="btn btn--primary btn--sm">Get Started</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== SCREEN 1: LANDING PAGE ===== -->
+  <section class="screen active visible" id="screen-landing">
+    <div class="landing">
+      <div class="hero">
+        <div class="hero__badge">
+          <span class="hero__badge-dot"></span>
+          The Future of Unbiased Hiring
+        </div>
+        <h1 class="hero__title">
+          No Bias.<br/><span>Just Proof.</span>
+        </h1>
+        <p class="hero__subtitle">
+          Hire based on skill evidence, not identity. The anonymous marketplace where talent speaks louder than resumes.
+        </p>
+        <div class="hero__actions">
+          <button class="btn btn--primary btn--lg" id="btn-try-demo">⚡ Get Started</button>
+          <button class="btn btn--secondary btn--lg" id="btn-browse">🔍 Browse Talent</button>
+        </div>
+      </div>
+
+      <div class="flow-section">
+        <div class="section-label">
+          <span class="section-label__line"></span>
+          How It Works
+          <span class="section-label__line"></span>
+        </div>
+        <h2 class="section-title">Proof-first hiring in 4 steps</h2>
+        <p class="section-desc">No resumes. No photos. No names. Just verified evidence of skill — the way hiring should be.</p>
+
+        <div class="flow-grid">
+          <div class="flow-card">
+            <div class="flow-card__step">STEP 01</div>
+            <div class="flow-card__icon">📸</div>
+            <h3 class="flow-card__title">Verified Signup</h3>
+            <p class="flow-card__desc">Register with face verification and liveness detection. Your identity stays private — only admin sees it.</p>
+          </div>
+          <div class="flow-card">
+            <div class="flow-card__step">STEP 02</div>
+            <div class="flow-card__icon">🧪</div>
+            <h3 class="flow-card__title">Prove Your Skill</h3>
+            <p class="flow-card__desc">Complete a coding challenge to verify your abilities. Real talent only — no faking allowed.</p>
+          </div>
+          <div class="flow-card">
+            <div class="flow-card__step">STEP 03</div>
+            <div class="flow-card__icon">📂</div>
+            <h3 class="flow-card__title">Upload Proof</h3>
+            <p class="flow-card__desc">Submit code samples, designs, case studies. Each proof gets tagged and verified by admin.</p>
+          </div>
+          <div class="flow-card">
+            <div class="flow-card__step">STEP 04</div>
+            <div class="flow-card__icon">🤝</div>
+            <h3 class="flow-card__title">Get Hired</h3>
+            <p class="flow-card__desc">Clients search by skills and review proofs. You appear as "Seeker#1023" — anonymous and bias-free.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card__value">12K+</div>
+            <div class="stat-card__label">Verified Profiles</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value">48K</div>
+            <div class="stat-card__label">Proofs Uploaded</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value">93%</div>
+            <div class="stat-card__label">Hire Satisfaction</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__value">2.4x</div>
+            <div class="stat-card__label">Faster Hiring</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-section">
+        <div class="cta-box">
+          <h2 class="cta-box__title">Ready to hire without bias?</h2>
+          <p class="cta-box__desc">Join thousands who've already switched to proof-based hiring.</p>
+          <button class="btn btn--primary btn--lg">🚀 Create Anonymous Profile</button>
+        </div>
+      </div>
+
+      <div style="text-align: center; padding: 40px 0 20px; opacity: 0.3;">
+        <a id="btn-admin-portal" style="color: var(--text-muted); font-size: 0.75rem; cursor: pointer; text-decoration: none;">🔧 Admin Portal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 2: SIGNUP ===== -->
+  <section class="screen" id="screen-signup">
+    <div class="signup-screen">
+      <div class="signup-container" style="max-width: 560px;">
+        <div class="signup-card">
+          <div class="signup__icon">🔐</div>
+          <h1 class="signup__title">Create Account</h1>
+          <p class="signup__subtitle">Register with face verification. Your personal data is private — only admin reviews it.</p>
+
+          <form id="signup-form">
+            <div class="form-group">
+              <label class="form-label" for="signup-role">I am a...</label>
+              <select class="form-input" id="signup-role" required>
+                <option value="seeker">Seeker — I want to get hired</option>
+                <option value="provider">Provider — I want to hire talent</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signup-email">Email Address</label>
+              <input class="form-input" type="email" id="signup-email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signup-password">Password</label>
+              <input class="form-input" type="password" id="signup-password" placeholder="Minimum 6 characters" autocomplete="new-password" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signup-fullname">Full Name (Private — admin only)</label>
+              <input class="form-input" type="text" id="signup-fullname" placeholder="Your full legal name" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="signup-phone">Phone (Private — optional)</label>
+              <input class="form-input" type="tel" id="signup-phone" placeholder="+1 234 567 8900" />
+            </div>
+
+            <div class="form-group" id="signup-company-group">
+              <label class="form-label" for="signup-company">Company (for Providers)</label>
+              <input class="form-input" type="text" id="signup-company" placeholder="Your company name" />
+            </div>
+
+            <!-- Face Capture Area -->
+            <div class="form-group">
+              <label class="form-label">Face Verification (Required)</label>
+              <div class="webcam-capture" id="webcam-capture">
+                <video id="webcam-video" autoplay playsinline muted></video>
+                <canvas id="webcam-canvas" style="display:none;"></canvas>
+                <div class="webcam-overlay" id="webcam-overlay">
+                  <div class="webcam-oval"></div>
+                  <p class="webcam-instruction" id="webcam-instruction">Click "Start Camera" to begin</p>
+                </div>
+                <img id="webcam-preview" style="display:none; width:100%; border-radius: 12px;" />
+              </div>
+              <div class="webcam-actions">
+                <button type="button" class="btn btn--secondary btn--sm" id="btn-start-camera">📸 Start Camera</button>
+                <button type="button" class="btn btn--primary btn--sm" id="btn-capture-photo" style="display:none;">📷 Capture Photo</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-retake-photo" style="display:none;">↺ Retake</button>
+              </div>
+              <input type="hidden" id="signup-photo-base64" />
+              <input type="hidden" id="signup-face-hash" />
+              <p class="webcam-status" id="webcam-status"></p>
+            </div>
+
+            <div class="form-checkbox">
+              <input type="checkbox" id="signup-terms" required />
+              <label class="form-checkbox__text" for="signup-terms">
+                I agree to face verification and that my personal data will only be visible to admin for approval.
+              </label>
+            </div>
+
+            <button class="btn btn--primary" type="submit" id="btn-signup-submit">⚡ Register & Verify</button>
+          </form>
+
+          <div class="signup__divider">or</div>
+          <p class="signup__footer">Already have an account? <a id="signup-to-login">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 2.5: LOGIN ===== -->
+  <section class="screen" id="screen-login">
+    <div class="signup-screen">
+      <div class="signup-container">
+        <div class="signup-card">
+          <div class="signup__icon">🔑</div>
+          <h1 class="signup__title">Welcome Back</h1>
+          <p class="signup__subtitle">Sign in to your anonymous account.</p>
+
+          <form id="login-form">
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email</label>
+              <input class="form-input" type="email" id="login-email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <input class="form-input" type="password" id="login-password" placeholder="Your password" autocomplete="current-password" required />
+            </div>
+            <button class="btn btn--primary" type="submit">⚡ Sign In</button>
+          </form>
+
+          <div class="signup__divider">or</div>
+          <p class="signup__footer">Don't have an account? <a id="login-to-signup">Create one</a></p>
+          <p class="signup__footer" style="margin-top: 8px; opacity: 0.5; font-size: 0.8rem;">Admin? <a id="login-to-admin">Admin Login</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 2.6: ADMIN LOGIN ===== -->
+  <section class="screen" id="screen-admin-login">
+    <div class="signup-screen">
+      <div class="signup-container">
+        <div class="signup-card" style="border: 1px solid rgba(229, 62, 62, 0.2);">
+          <div class="signup__icon" style="background: rgba(229, 62, 62, 0.15);">🛡️</div>
+          <h1 class="signup__title" style="color: #fc8181;">Admin Access</h1>
+          <p class="signup__subtitle">Restricted to authorized administrators only.</p>
+
+          <form id="admin-login-form">
+            <div class="form-group">
+              <label class="form-label" for="admin-email">Admin Email</label>
+              <input class="form-input" type="email" id="admin-email" placeholder="admin@proofhire.local" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admin-password">Admin Password</label>
+              <input class="form-input" type="password" id="admin-password" placeholder="Enter admin password" required />
+            </div>
+            <button class="btn btn--primary" type="submit" style="background: linear-gradient(135deg, #e53e3e, #c53030);">🔐 Admin Sign In</button>
+          </form>
+
+          <div class="signup__divider">or</div>
+          <p class="signup__footer">Not an admin? <a id="admin-to-login">Go to user login</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 2.7: CODING CHALLENGE ===== -->
+  <section class="screen" id="screen-challenge">
+    <div class="challenge-page">
+      <div class="challenge-container">
+        <div class="challenge-card">
+          <div class="challenge-header">
+            <div class="challenge-icon">🧪</div>
+            <h1 class="challenge-title">Coding Challenge</h1>
+            <p class="challenge-subtitle">Complete this challenge to verify your coding abilities. You have one attempt.</p>
+          </div>
+
+          <div class="challenge-problem" id="challenge-problem">
+            <p>Loading challenge...</p>
+          </div>
+
+          <div class="challenge-tests" id="challenge-test-cases">
+            <!-- Test cases shown here -->
+          </div>
+
+          <div class="form-group" style="margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
+            <label class="form-label" style="margin: 0;">Your Solution</label>
+            <select class="form-input" id="challenge-language" style="width: auto; padding: 6px 12px; font-size: 0.85rem;" onchange="updateEditorPlaceholder()">
+              <option value="javascript">JavaScript (Node)</option>
+              <option value="python">Python 3</option>
+              <option value="java">Java</option>
+              <option value="c++">C++</option>
+              <option value="c">C</option>
+            </select>
+          </div>
+          
+          <div style="margin-bottom: 12px; padding: 12px; background: rgba(37, 99, 235, 0.05); border: 1px solid rgba(37, 99, 235, 0.2); border-radius: 8px; font-size: 0.85rem; color: var(--text-secondary);">
+            <strong>Note:</strong> You must write a complete program that reads the input from <code>Standard Input (stdin)</code> and prints the expected result to <code>Standard Output (stdout)</code>.
+          </div>
+
+          <div class="form-group">
+            <textarea class="code-editor" id="challenge-code" rows="14"></textarea>
+          </div>
+
+          <div class="challenge-actions">
+            <button class="btn btn--primary btn--lg" id="btn-submit-challenge">🚀 Submit Solution</button>
+          </div>
+
+          <div class="challenge-results" id="challenge-results" style="display:none;">
+            <!-- Results shown here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 3: PROOF VAULT DASHBOARD ===== -->
+  <section class="screen" id="screen-dashboard">
+    <div class="dashboard">
+      <div class="dashboard__header">
+        <div class="dashboard__welcome">
+          <div>
+            <h1 class="dashboard__greeting">Welcome, <span>Anonymous</span></h1>
+            <p class="dashboard__id">ID: anon_7x92kf · Last active: Just now</p>
+          </div>
+          <button class="btn btn--primary btn--sm" id="btn-upload-new">＋ Upload Proof</button>
+        </div>
+      </div>
+
+      <div class="dashboard__stats-row">
+        <div class="mini-stat">
+          <div class="mini-stat__icon mini-stat__icon--yellow">📂</div>
+          <div><div class="mini-stat__value">0</div><div class="mini-stat__label">Total Proofs</div></div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat__icon mini-stat__icon--green">✓</div>
+          <div><div class="mini-stat__value">0</div><div class="mini-stat__label">Verified</div></div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat__icon mini-stat__icon--purple">👁</div>
+          <div><div class="mini-stat__value" id="stats-profile-views">0</div><div class="mini-stat__label">Profile Views</div></div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat__icon mini-stat__icon--blue">💼</div>
+          <div><div class="mini-stat__value" id="stats-hire-requests">0</div><div class="mini-stat__label">Hire Requests</div></div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-left">
+          <div class="messages-section">
+            <div class="proofs-section__header">
+              <h2 class="proofs-section__title">💬 Recent Messages</h2>
+            </div>
+            <div class="inbox-list" id="inbox-list">
+              <p style="padding: 20px; text-align: center; color: var(--text-muted);">No messages found. Start a chat from the search page!</p>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-right">
+          <!-- Seeker View -->
+          <div class="seeker-only-section" id="seeker-vault-section">
+            <div class="proofs-section">
+              <div class="proofs-section__header">
+                <h2 class="proofs-section__title">Your Proof Vault</h2>
+              </div>
+              <div class="proofs-grid" id="proofs-grid">
+                <div class="proof-card proof-card--upload" id="upload-card">
+                  <div class="proof-card--upload__icon">＋</div>
+                  <p class="proof-card--upload__title">Upload New Proof</p>
+                  <p class="proof-card--upload__desc">Drag & drop or click to upload</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Provider View -->
+          <div class="provider-only-section hidden" id="provider-requests-section">
+            <div class="proofs-section">
+              <div class="proofs-section__header">
+                <h2 class="proofs-section__title">Your Raised Hire Requests</h2>
+                <button class="btn btn--primary btn--sm" onclick="navigateTo('search')">＋ Raise New Request</button>
+              </div>
+              <div class="inbox-list" id="hire-requests-list">
+                <p style="padding: 20px; text-align: center; color: var(--text-muted);">No hire requests raised yet. Start by finding talent!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 4: CLIENT SEARCH ===== -->
+  <section class="screen" id="screen-search">
+    <div class="search-page">
+      <div class="search-header">
+        <h1 class="search-header__title">Find Anonymous Talent</h1>
+        <p class="search-header__desc">Search by skill — discover verified proof, not profiles.</p>
+        <div class="search-bar-container">
+          <div class="search-bar">
+            <span class="search-bar__icon">🔍</span>
+            <input class="search-bar__input" type="text" id="search-input" placeholder="Search by Skill, Seeker ID, or Seeker#tag..." />
+          </div>
+          <button class="btn btn--primary" id="btn-search">Search</button>
+        </div>
+        <div class="filter-chips" id="filter-chips">
+          <button class="filter-chip active" data-filter="all">All Skills</button>
+          <button class="filter-chip" data-filter="python">Python</button>
+          <button class="filter-chip" data-filter="react">React</button>
+          <button class="filter-chip" data-filter="ux-design">UX Design</button>
+          <button class="filter-chip" data-filter="data-science">Data Science</button>
+          <button class="filter-chip" data-filter="devops">DevOps</button>
+          <button class="filter-chip" data-filter="writing">Technical Writing</button>
+        </div>
+      </div>
+      <div class="search-results">
+        <p class="results-count" id="results-count">Showing <span>0</span> anonymous profiles</p>
+        <div class="results-grid" id="results-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 5: LEADERBOARD ===== -->
+  <section class="screen" id="screen-leaderboard">
+    <div class="leaderboard-page">
+      <div class="leaderboard-header">
+        <div class="leaderboard-header__badge"><span class="hero__badge-dot"></span> Live Rankings</div>
+        <h1 class="leaderboard-header__title">🏆 Talent <span>Scoreboard</span></h1>
+        <p class="leaderboard-header__desc">Anonymous seekers ranked by uploaded work, coding challenges, and verification status.</p>
+      </div>
+
+      <div class="podium-section" id="podium-section">
+        <div class="podium">
+          <div class="podium__slot podium__slot--2" id="podium-2">
+            <div class="podium__avatar">🥈</div>
+            <div class="podium__rank">2nd</div>
+            <div class="podium__id">—</div>
+            <div class="podium__score">— pts</div>
+            <div class="podium__bar podium__bar--2"></div>
+          </div>
+          <div class="podium__slot podium__slot--1" id="podium-1">
+            <div class="podium__crown">👑</div>
+            <div class="podium__avatar podium__avatar--gold">🥇</div>
+            <div class="podium__rank">1st</div>
+            <div class="podium__id">—</div>
+            <div class="podium__score">— pts</div>
+            <div class="podium__bar podium__bar--1"></div>
+          </div>
+          <div class="podium__slot podium__slot--3" id="podium-3">
+            <div class="podium__avatar">🥉</div>
+            <div class="podium__rank">3rd</div>
+            <div class="podium__id">—</div>
+            <div class="podium__score">— pts</div>
+            <div class="podium__bar podium__bar--3"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="leaderboard-stats" id="leaderboard-stats">
+        <div class="lb-stat"><div class="lb-stat__icon">👥</div><div class="lb-stat__value" id="lb-total-seekers">0</div><div class="lb-stat__label">Ranked Seekers</div></div>
+        <div class="lb-stat"><div class="lb-stat__icon">📂</div><div class="lb-stat__value" id="lb-total-proofs">0</div><div class="lb-stat__label">Total Proofs</div></div>
+        <div class="lb-stat"><div class="lb-stat__icon">🎯</div><div class="lb-stat__value" id="lb-avg-score">0</div><div class="lb-stat__label">Avg Score</div></div>
+        <div class="lb-stat"><div class="lb-stat__icon">⚡</div><div class="lb-stat__value" id="lb-top-score">0</div><div class="lb-stat__label">Top Score</div></div>
+      </div>
+
+      <div class="rankings-section">
+        <div class="rankings-header">
+          <h2 class="rankings-title">Full Rankings</h2>
+          <button class="btn btn--secondary btn--sm" id="btn-refresh-leaderboard">🔄 Refresh</button>
+        </div>
+        <div class="rankings-table-wrap">
+          <table class="rankings-table" id="rankings-table">
+            <thead><tr><th class="rank-col">#</th><th>Anonymous ID</th><th>Skills</th><th>Proofs</th><th>Diversity</th><th>Score</th></tr></thead>
+            <tbody id="rankings-tbody"><tr class="rankings-empty"><td colspan="6">Loading rankings...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 6: ADMIN PANEL ===== -->
+  <section class="screen" id="screen-admin">
+    <div class="admin-page">
+      <div class="admin-header">
+        <h1>Admin Moderation Panel</h1>
+        <p>Manage users, verify proofs, review complaints, and audit actions.</p>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="admin-tab-pending">⏳ Pending</button>
+        <button class="admin-tab" data-tab="admin-tab-users">👥 All Users</button>
+        <button class="admin-tab" data-tab="admin-tab-banned">🚫 Banned</button>
+        <button class="admin-tab" data-tab="admin-tab-proofs">📂 Proofs</button>
+        <button class="admin-tab" data-tab="admin-tab-projects">📁 Projects</button>
+        <button class="admin-tab" data-tab="admin-tab-complaints">⚠️ Complaints</button>
+        <button class="admin-tab" data-tab="admin-tab-challenges">🧪 Challenges</button>
+        <button class="admin-tab" data-tab="admin-tab-audit">📝 Audit Log</button>
+      </div>
+
+      <!-- Pending Tab -->
+      <div class="admin-tab-content active" id="admin-tab-pending">
+        <div class="admin-actions"><button class="btn btn--primary btn--sm" onclick="refreshAdminData()">🔄 Refresh</button></div>
+        <div class="admin-table-wrap">
+          <h2>Pending Approval</h2>
+          <div class="table-responsive">
+            <table class="admin-table" id="admin-pending-table">
+              <thead><tr><th>Photo</th><th>Email</th><th>Role</th><th>Name</th><th>Challenge</th><th>Registered</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Tab -->
+      <div class="admin-tab-content" id="admin-tab-users">
+        <div class="admin-table-wrap">
+          <h2>All Users</h2>
+          <div class="table-responsive">
+            <table class="admin-table" id="admin-users-table">
+              <thead><tr><th>Photo</th><th>Email</th><th>Role</th><th>Masked ID</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- Banned Tab -->
+      <div class="admin-tab-content" id="admin-tab-banned">
+        <div class="admin-table-wrap">
+          <h2>Banned & Cleanup</h2>
+          <div class="table-responsive">
+            <table class="admin-table" id="admin-banned-table">
+              <thead><tr><th>Photo</th><th>Email</th><th>Role</th><th>Name</th><th>Banned Date</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proofs Tab -->
+      <div class="admin-tab-content" id="admin-tab-proofs">
+        <div class="admin-table-wrap">
+          <h2>All Proofs</h2>
+          <div class="table-responsive">
+            <table class="admin-table" id="admin-proofs-table">
+              <thead><tr><th>ID</th><th>User</th><th>Skill</th><th>Verification</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projects Tab -->
+      <div class="admin-tab-content" id="admin-tab-projects">
+        <div class="admin-table-wrap">
+          <h2>All Projects</h2>
+          <div class="table-responsive">
+            <table class="admin-table" id="admin-projects-table">
+              <thead><tr><th>ID</th><th>Client</th><th>Skill</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complaints Tab -->
+      <div class="admin-tab-content" id="admin-tab-complaints">
+        <div class="admin-table-wrap">
+          <h2>Complaints</h2>
+          <div class="table-responsive">
+            <table class="admin-table" id="admin-complaints-table">
+              <thead><tr><th>Reporter</th><th>Target</th><th>Description</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Challenges Tab -->
+      <div class="admin-tab-content" id="admin-tab-challenges">
+        <div class="admin-table-wrap">
+          <h2>Coding Challenges</h2>
+          <div class="table-responsive">
+            <table class="admin-table" id="admin-challenges-table">
+              <thead><tr><th>Seeker</th><th>Challenge</th><th>Passed</th><th>Date</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit Tab -->
+      <div class="admin-tab-content" id="admin-tab-audit">
+        <div class="admin-table-wrap">
+          <h2>Audit Log</h2>
+          <div class="table-responsive">
+            <table class="admin-table" id="admin-audit-table">
+              <thead><tr><th>Admin</th><th>Action</th><th>Target</th><th>Details</th><th>Time</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MODALS ===== -->
+
+  <!-- Hire Modal -->
+  <div class="modal-overlay" id="hire-modal">
+    <div class="modal" style="max-width: 500px;">
+      <div class="modal__icon">🤝</div>
+      <h2 class="modal__title">Send Hire Request?</h2>
+      <p class="modal__desc" id="hire-modal-desc">You're about to send a hire request. Describe the project.</p>
+      
+      <div class="form-group" style="text-align: left;">
+        <label class="form-label">Project Description (Min 10 chars)</label>
+        <textarea class="form-input" id="hire-project-desc" placeholder="Describe the job or project requirements..." rows="3"></textarea>
+      </div>
+      <div class="form-group" style="text-align: left; margin-bottom: 24px;">
+        <label class="form-label">Primary Skill Needed</label>
+        <input class="form-input" type="text" id="hire-project-skill" placeholder="e.g. React, Python" />
+      </div>
+
+      <div class="modal__actions">
+        <button class="btn btn--secondary" onclick="closeModal('hire-modal')">Cancel</button>
+        <button class="btn btn--primary" id="btn-confirm-hire">Confirm Hire</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Proofs Modal -->
+  <div class="modal-overlay" id="view-proofs-modal">
+    <div class="modal" style="max-width: 600px; max-height: 80vh; display: flex; flex-direction: column;">
+      <h2 class="modal__title" id="view-proofs-title">Anonymous Proofs</h2>
+      <p class="modal__desc" style="margin-bottom: 16px;">Verified and pending work samples.</p>
+      
+      <div id="view-proofs-grid" style="overflow-y: auto; flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; text-align: left;">
+        <!-- Proofs injected here -->
+      </div>
+
+      <div class="modal__actions">
+        <button class="btn btn--secondary" onclick="closeModal('view-proofs-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Modal -->
+  <div class="modal-overlay upload-modal" id="upload-modal">
+    <div class="modal" style="text-align: left; max-width: 520px;">
+      <h2 class="modal__title" style="text-align: left;">Upload New Proof</h2>
+      <p class="modal__desc" style="text-align: left; margin-bottom: 16px;">Add evidence of your skill.</p>
+      <div class="upload-area" id="upload-area">
+        <div class="upload-area__icon">📤</div>
+        <p class="upload-area__title">Drop files here or click to browse</p>
+        <p class="upload-area__desc">PDF, PNG, JPG, ZIP, MD — up to 10 MB</p>
+        <p id="selected-file-name" style="margin-top: 10px; font-weight: 600; color: var(--yellow);"></p>
+        <input type="file" id="proof-file-input" hidden />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="proof-title-input">Proof Title</label>
+        <input class="form-input" type="text" id="proof-title-input" placeholder="e.g. E-Commerce Dashboard" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="proof-skill-input">Skill Category</label>
+        <input class="form-input" type="text" id="proof-skill-input" placeholder="e.g. React, Python" />
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--secondary">Cancel</button>
+        <button class="btn btn--primary" id="btn-submit-proof">Upload Proof</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hire Modal -->
+  <div class="modal-overlay" id="hire-modal">
+    <div class="modal" style="text-align: left; max-width: 520px;">
+      <h2 class="modal__title" style="text-align: left;">💼 Hire <span id="hire-recipient-name" style="color:var(--yellow);">Talent</span></h2>
+      <p class="modal__desc" style="text-align: left; margin-bottom: 24px;">Raise a formal hire request by defining your project.</p>
+      
+      <div class="form-group">
+        <label class="form-label" for="project-title-input">Project Title</label>
+        <input class="form-input" type="text" id="project-title-input" placeholder="e.g. Modern E-Commerce UI Design" />
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="project-desc-input">Project Description</label>
+        <textarea class="form-input" id="project-desc-input" rows="4" placeholder="Briefly describe the tasks, deliverables, and timeline (min 10 characters)..." style="resize: none;"></textarea>
+      </div>
+      
+      <div class="modal__actions">
+        <button class="btn btn--secondary" onclick="closeModal('hire-modal')">Cancel</button>
+        <button class="btn btn--primary" id="btn-confirm-hire" onclick="confirmHire()">🚀 Confirm Hire</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Modal -->
+  <div class="modal-overlay" id="chat-modal">
+    <div class="modal" style="max-width: 500px; display: flex; flex-direction: column; height: 600px;">
+      <h2 class="modal__title">💬 Secure Chat</h2>
+      <p class="modal__desc" style="margin-bottom: 12px;">Anonymous conversation. Messages are encrypted.</p>
+      <div id="chat-messages" style="flex:1; overflow-y:auto; background:rgba(0,0,0,0.2); border-radius:8px; padding:12px; margin-bottom:12px; display:flex; flex-direction:column; gap:8px;"></div>
+      <div style="display: flex; gap: 8px;">
+        <input class="form-input" type="text" id="chat-input" placeholder="Type a message..." style="flex:1; margin:0;" onkeydown="if(event.key==='Enter')sendChatMessage()" />
+        <button class="btn btn--primary" style="width:100px;" onclick="sendChatMessage()">Send</button>
+      </div>
+      <div class="modal__actions" style="margin-top: 12px;">
+        <button class="btn btn--secondary" style="flex:1;" onclick="closeModal('chat-modal')">Close</button>
+        <button class="btn btn--red btn--sm" id="btn-report-chat" onclick="reportChatUser()">⚠️ Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="success-modal">
+    <div class="modal">
+      <div class="modal__icon" style="background: var(--green-dim);">✅</div>
+      <h2 class="modal__title" id="success-title">Success!</h2>
+      <p class="modal__desc" id="success-desc">Your action was completed successfully.</p>
+      <div class="modal__actions">
+        <button class="btn btn--primary" style="flex: 1;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <span class="toast__icon"></span>
+    <span class="toast__text"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
